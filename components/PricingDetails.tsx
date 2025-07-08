@@ -1,16 +1,18 @@
 "use client"
 
-import type React from "react"
+import React from 'react'
 
 import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Price1, Price2, Price3, Price4, Price5 } from '@/public/icons/id'
+import Image, { StaticImageData } from 'next/image'
 
 interface PricingDetailProps {
   id: string
   price: string
   title: string
   features: string[]
-  images: string[]
+ images: (string | StaticImageData)[]
 }
 
 const PricingDetail: React.FC<PricingDetailProps> = ({ id, price, title, features, images }) => {
@@ -70,7 +72,7 @@ const PricingDetail: React.FC<PricingDetailProps> = ({ id, price, title, feature
           <div className="relative">
             <div className="aspect-[4/3] bg-gray-800 rounded-lg overflow-hidden">
               <img
-                src={images[currentImageIndex] || "/placeholder.svg"}
+                src={typeof images[currentImageIndex] === "string" ? images[currentImageIndex] as string : (images[currentImageIndex] as StaticImageData).src}
                 alt={`${title} - фото ${currentImageIndex + 1}`}
                 className="w-full h-full object-cover"
               />
@@ -112,7 +114,12 @@ const PricingDetail: React.FC<PricingDetailProps> = ({ id, price, title, feature
   )
 }
 
-const PricingDetails: React.FC = () => {
+
+interface PricingDetailsProps {
+  activeId: string
+}
+
+const PricingDetails: React.FC<PricingDetailsProps> = ({ activeId }) => {
   const pricingPlans = [
     {
       id: "pricing-basic",
@@ -129,9 +136,11 @@ const PricingDetails: React.FC = () => {
         "Меблі — МДФ",
       ],
       images: [
-        "/placeholder.svg?height=400&width=600",
-        "/placeholder.svg?height=400&width=600",
-        "/placeholder.svg?height=400&width=600",
+        Price1,
+        Price2,
+        Price3,
+        Price4,
+        Price5
       ],
     },
     {
@@ -149,9 +158,11 @@ const PricingDetails: React.FC = () => {
         "Меблі — МДФ шпонований",
       ],
       images: [
-        "/placeholder.svg?height=400&width=600",
-        "/placeholder.svg?height=400&width=600",
-        "/placeholder.svg?height=400&width=600",
+        Price1,
+        Price2,
+        Price3,
+        Price4,
+        Price5
       ],
     },
     {
@@ -169,20 +180,20 @@ const PricingDetails: React.FC = () => {
         "Реалізація індивідуальних дизайнерських рішень будь-якої складності",
       ],
       images: [
-        "/placeholder.svg?height=400&width=600",
-        "/placeholder.svg?height=400&width=600",
-        "/placeholder.svg?height=400&width=600",
+        Price1,
+        Price2,
+        Price3,
+        Price4,
+        Price5
       ],
     },
   ]
 
-  return (
-    <>
-      {pricingPlans.map((plan) => (
-        <PricingDetail key={plan.id} {...plan} />
-      ))}
-    </>
-  )
+  const activePlan = pricingPlans.find(plan => plan.id === activeId)
+
+  if (!activePlan) return null
+
+  return <PricingDetail key={activePlan.id} {...activePlan} />
 }
 
 export default PricingDetails

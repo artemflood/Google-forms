@@ -2,11 +2,19 @@
 
 import emailjs from "emailjs-com"
 
-interface ContactFormData {
-  name: string
+// Використовуємо оновлений тип
+export interface ContactFormData {
+  fullName: string
   phone: string
-  message: string
-  repairType: string
+  premiseType: string
+  otherPremiseType?: string
+  buildingType: string
+  needsDemolition: string
+  demolitionDetails?: string
+  hasDesignProject: string
+  startDate: string
+  endDate: string
+  additionalComment: string
 }
 
 // Server-side environment variables (без NEXT_PUBLIC_)
@@ -31,10 +39,15 @@ export async function sendEmailAction(formData: ContactFormData): Promise<{ succ
     emailjs.init(PUBLIC_KEY)
 
     const templateParams = {
-      from_name: formData.name,
+      from_name: formData.fullName,
       from_phone: formData.phone,
-      repair_type: getRepairTypeLabel(formData.repairType),
-      message: formData.message || "Без додаткових коментарів",
+      premise_type: getPremiseTypeLabel(formData.premiseType, formData.otherPremiseType),
+      building_type: getBuildingTypeLabel(formData.buildingType),
+      demolition_info: getDemolitionInfo(formData.needsDemolition, formData.demolitionDetails),
+      design_project: getDesignProjectLabel(formData.hasDesignProject),
+      start_date: formData.startDate || "Не вказано",
+      end_date: formData.endDate || "Не вказано",
+      additional_comment: formData.additionalComment || "Без додаткових коментарів",
       to_email: "artemflood@gmail.com",
       reply_to: formData.phone,
       timestamp: new Date().toLocaleString("uk-UA", {
@@ -52,7 +65,7 @@ export async function sendEmailAction(formData: ContactFormData): Promise<{ succ
       template: TEMPLATE_ID,
       name: templateParams.from_name,
       phone: templateParams.from_phone,
-      repairType: templateParams.repair_type,
+      premiseType: templateParams.premise_type,
     })
 
     const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
@@ -86,15 +99,38 @@ export async function sendEmailAction(formData: ContactFormData): Promise<{ succ
   }
 }
 
-// Функція для отримання читабельної назви типу ремонту
-const getRepairTypeLabel = (repairType: string): string => {
-  const repairTypes: Record<string, string> = {
-    basic: "Базовий ремонт (550$/м²)",
-    standard: "Стандартний ремонт (850$/м²)",
-    premium: "Преміум ремонт (1300-1500$/м²)",
-    design: "Дизайн-проєкт",
-    consultation: "Консультація",
+// Функції для отримання читабельних назв
+const getPremiseTypeLabel = (premiseType: string, otherType?: string): string => {
+  const types: Record<string, string> = {
+    apartment: "Квартира",
+    apartments: "Апартаменти",
+    house: "Приватний будинок",
+    commercial: "Комерційне приміщення",
+    other: `Інше: ${otherType || "не вказано"}`,
   }
+  return types[premiseType] || premiseType
+}
 
-  return repairTypes[repairType] || repairType
+const getBuildingTypeLabel = (buildingType: string): string => {
+  const types: Record<string, string> = {
+    new: "Новобудова",
+    old: "Старий житловий фонд",
+  }
+  return types[buildingType] || buildingType
+}
+
+const getDemolitionInfo = (needsDemolition: string, details?: string): string => {
+  if (needsDemolition === "yes") {
+    return `Так${details ? `: ${details}` : ""}`
+  }
+  return "Ні"
+}
+
+const getDesignProjectLabel = (hasDesignProject: string): string => {
+  const labels: Record<string, string> = {
+    yes: "Так",
+    no: "Ні",
+    inProgress: "У процесі розробки",
+  }
+  return labels[hasDesignProject] || hasDesignProject
 }

@@ -3,9 +3,10 @@
 import type React from "react"
 
 import { Phone, Mail, MapPin } from "lucide-react"
-import { FaTelegram } from "react-icons/fa";
-import { FaFacebookSquare } from "react-icons/fa";
-import { FaInstagramSquare } from "react-icons/fa";
+import { FaYoutube } from "react-icons/fa";
+import { AiOutlineLinkedin } from "react-icons/ai";
+import { AiFillTikTok } from "react-icons/ai";
+import { FaInstagram } from "react-icons/fa6";
 import Image from 'next/image'
 import { LogoFooter } from '@/public/icons/id'
 
@@ -26,15 +27,18 @@ const Footer: React.FC = () => {
         <div className="w-full flex justify-between mb-12">
           <div>
             <h3 className="text-white font-semibold text-lg mb-4">Соціальні мережі</h3>
-            <div className="flex space-x-4">
-              <a href="https://www.facebook.com/obelisk.professional/?ref=pl_edit_xav_ig_profile_page_web#" className="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
-                <FaFacebookSquare className="w-6 h-6" />
+            <div className="space-x-4 flex justify-center">
+              <a title="YouTube" href="https://www.youtube.com/@OBELISK_79011" className="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+                <FaYoutube className="w-6 h-6" />
               </a>
-              <a href="https://www.instagram.com/obelisk_79011/" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
-                <FaInstagramSquare className="w-6 h-6" />
+              <a title="Linkedin" href="https://www.linkedin.com/in/obelisk-%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D1%96%D1%8F-78039636b/" className="text-gray-400 hover:text-white transition-colors" aria-label="Linkedin">
+                <AiOutlineLinkedin className="w-6 h-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors" aria-label="Telegram">
-                <FaTelegram className="w-6 h-6" />
+              <a title="TikTok" href="https://www.tiktok.com/@obelisk_remont?_t=ZM-8xk2M585ZDS&_r=1" className="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
+                <AiFillTikTok className="w-6 h-6" />
+              </a>
+              <a title="Instagram" href="https://www.instagram.com/obelisk_79011/" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                <FaInstagram className="w-6 h-6" />
               </a>
             </div>
           </div>
@@ -64,21 +68,21 @@ const Footer: React.FC = () => {
           <div>
             <div className="space-y-4">
               <h3 className="text-white font-semibold text-lg mb-4">Контакти</h3>
-              <div className="flex items-center space-x-3">
+              <div className="flex items-start space-x-3">
                 <Phone className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
-                <a href="tel:+380666753737" className="text-gray-400 hover:text-white transition-colors">
-                  +38 066 675 37 37
+                <a href="tel:+380636644132" className="text-gray-400 hover:text-white transition-colors">
+                  +38 063 664 41 32
                 </a>
               </div>
-              <div className="flex items-center space-x-3">
+              <div className="flex items-start space-x-3">
                 <Mail className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
-                <a href="mailto:ceo.romankovalchyn@gmail.com" className="text-gray-400 hover:text-white transition-colors">
-                  ceo.romankovalchyn@gmail.com
+                <a href="mailto:obelisk79011@gmail.com" className="text-gray-400 hover:text-white transition-colors">
+                  obelisk79011@gmail.com
                 </a>
               </div>
-              <div className="flex items-center space-x-3">
+              <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
-                <a href='https://maps.app.goo.gl/ydUfB1fEGQePWVoX8' className="text-gray-400 cursor-pointer hover:text-white transition-colors">Львів, вул. Свенціцького 13/10</a>
+                <a href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-400 cursor-pointer hover:text-white transition-colors">Львів, вул. Шота Руставелі 13</a>
               </div>
             </div>
           </div>

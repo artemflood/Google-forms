@@ -39,7 +39,7 @@ const Header: React.FC = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden text-white p-2"
+            className="absolute right-0 lg:hidden text-white p-2"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -48,7 +48,7 @@ const Header: React.FC = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-black/95 backdrop-blur-md">
+          <div className="mt-4 lg:hidden bg-black/95  backdrop-blur-md">
             <nav className="flex flex-col space-y-4 p-4">
               <button
                 onClick={() => scrollToSection("advantages")}
@@ -74,12 +74,12 @@ const Header: React.FC = () => {
               >
                 Контакти
               </button>
-              <button
+              {/*<button
                 onClick={() => scrollToSection("contact")}
                 className="px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 self-start"
               >
                 Хочу ремонт
-              </button>
+              </button>*/}
             </nav>
           </div>
         )}
