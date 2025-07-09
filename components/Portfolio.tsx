@@ -52,7 +52,7 @@ const Portfolio: React.FC = () => {
     <section id="portfolio" className="py-16 lg:py-24 bg-black" aria-labelledby="portfolio-title">
       <div className="container mx-auto">
         <div className="flex items-center justify-between mb-12">
-          <h2 id="portfolio-title" className="text-3xl lg:text-5xl font-bold text-white">
+          <h2 id="portfolio-title" className="text-3xl lg:text-4xl font-semibold text-white">
           Портфоліо
           </h2>
 

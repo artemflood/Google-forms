@@ -56,10 +56,11 @@ const Advantages: React.FC = () => {
   ]
 
   return (
-    <section id="advantages" className="h-screen flex items-center bg-black" aria-labelledby="advantages-title">
+    <section id="advantages" className="h-screen flex items-center bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]
+" aria-labelledby="advantages-title">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="text-center mb-16">
-          <h2 id="advantages-title" className="text-3xl lg:text-5xl font-bold text-white mb-6">
+          <h2 id="advantages-title" className="text-3xl lg:text-4xl font-semibold text-white mb-6">
             Обирайте компанію OBELISK, бо ми:
           </h2>
         </div>
@@ -68,14 +69,21 @@ const Advantages: React.FC = () => {
           {advantages.map((advantage) => {
             const IconComponent = advantage.icon
             return (
-              <div key={advantage.id} className="group" role="listitem">
-                <div className="bg-gray-900 p-6 rounded-xl hover:bg-gray-800 transition-all duration-300 border  border-gray-800 hover:border-gray-700 h-full flex flex-col justify-between items-center">
-                  <div className="mb-4 rounded-xl flex items-center justify-center w-24 h-24 bg-gray-800 group-hover:bg-gray-700 transition-colors">
-                    <IconComponent className="w-12 h-12 text-white" aria-hidden="true" />
+              <div key={advantage.id} className="group transition-transform hover:-translate-y-1" role="listitem">
+                <div
+                  className="bg-[#262a2f] p-6 rounded-2xl border border-[#373b42] group-hover:border-[#4a4e55] shadow-[0_0_6px_#1b1d22] hover:shadow-[0_0_10px_#2c2f35] transition-all duration-300 h-full flex flex-col relative overflow-hidden"
+                  aria-label={`Перевага: ${advantage.title}`}
+                >
+                  <div className="rounded-xl mb-4 mx-auto flex items-center justify-center w-16 h-16 bg-[#363a40] group-hover:bg-[#44484f] transition-colors">
+                    <IconComponent className="w-10 h-10 text-white" aria-hidden="true" focusable="false" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white mb-3 leading-tight text-center">{advantage.title}</h3>
+                  <h3 className="text-center text-lg font-semibold text-white mb-3 leading-tight">{advantage.title}</h3>
+                  <p className="text-center text-gray-200 leading-relaxed text-sm flex-grow">{advantage.description}</p>
+                  <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#545860] to-[#6a6f78] group-hover:from-white/40 group-hover:to-white/60 transition-all duration-300"></div>
                 </div>
               </div>
+
+
             )
           })}
         </div>

@@ -45,7 +45,7 @@ const PricingDetail: React.FC<PricingDetailProps> = ({ id, price, title, feature
           {/* Left Side - Content */}
           <div>
             <div className="mb-8">
-              <h3 className="text-4xl lg:text-5xl font-semibold text-white mb-4">
+              <h3 className="text-4xl lg:text-4xl font-semibold text-white mb-4">
                 {price} <span className="text-2xl lg:text-3xl text-gray-400">м²</span>
               </h3>
               <h4 className="text-xl lg:text-2xl text-gray-300 mb-6">{title}</h4>

@@ -15,9 +15,10 @@ const PricingOverview: React.FC<PricingOverviewProps> = ({ activeId, setActiveId
   ]
 
   return (
-    <section id="pricing" className="py-16 lg:py-24 bg-black">
+    <section id="pricing" className="py-12 lg:py-12 bg-gradient-to-br from-[#050505] via-[#0a0a0a] to-[#121212]
+">
       <div className="container mx-auto px-4 lg:px-8">
-        <h2 className="text-3xl lg:text-5xl font-bold text-white mb-12">Що входить у вартість:</h2>
+        <h2 className="text-3xl lg:text-4xl font-semibold text-white mb-12">Що входить у вартість:</h2>
 
         <div className="space-y-4 w-full">
           {pricingOptions.map((option, index) => (
@@ -31,10 +32,10 @@ const PricingOverview: React.FC<PricingOverviewProps> = ({ activeId, setActiveId
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <span className="text-gray-400 text-lg mr-4">{String(index + 1).padStart(2, "0")}.</span>
-                  <span className="text-4xl lg:text-6xl font-bold text-white group-hover:text-gray-300 transition-colors">
+                  <span className="text-4xl lg:text-4xl font-bold text-white group-hover:text-gray-300 transition-colors">
                     {option.price}
                   </span>
-                  <span className="text-2xl lg:text-3xl text-gray-400 ml-2">{option.label}</span>
+                  <span className="text-2xl lg:text-2xl text-gray-400 ml-2">{option.label}</span>
                 </div>
                 <div className="text-gray-400 group-hover:text-white transition-colors">→</div>
               </div>

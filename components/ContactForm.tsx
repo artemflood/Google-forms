@@ -199,12 +199,12 @@ const ContactForm: React.FC = () => {
   }
 
   return (
-    <section id="contact" className="py-16 lg:py-24 bg-gray-900" aria-labelledby="contact-title">
+    <section id="contact" className="py-16 lg:py-24 bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="contact-title">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
             <FileText className="w-8 h-8 text-white mr-3" />
-            <h2 id="contact-title" className="text-3xl lg:text-5xl font-bold text-white">
+            <h2 id="contact-title" className="text-3xl lg:text-4xl font-semibold text-white">
             Залишити заявку
             </h2>
           </div>
@@ -604,7 +604,7 @@ const ContactForm: React.FC = () => {
           {/* Contact Information */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-6">Контактна інформація</h3>
+              <h3 className="text-2xl !font-semibold text-white mb-6">Контактна інформація</h3>
               <address className="space-y-4 not-italic">
                 <div className="flex items-start space-x-4">
                   <Phone className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
@@ -613,9 +613,9 @@ const ContactForm: React.FC = () => {
                     <a
                       href="tel:+380666753737"
                       className="text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded-sm"
-                      aria-label="Зателефонувати за номером +38 066 675 37 37"
+                      aria-label="Зателефонувати за номером +38 063 664 41 32"
                     >
-                      +38 066 675 37 37
+                      +38 063 664 41 32
                     </a>
                   </div>
                 </div>
@@ -638,7 +638,7 @@ const ContactForm: React.FC = () => {
                   <MapPin className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
                   <div>
                     <p className="text-white font-medium">Адреса</p>
-                    <p className="text-gray-300">Львів, вул. Свенціцького 13/10</p>
+                    <a href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-300">Львів, вул. Шота Руставелі 13</a>
                   </div>
                 </div>
               </address>

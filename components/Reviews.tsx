@@ -164,7 +164,7 @@ const Reviews: React.FC = () => {
   return (
     <section id="reviews" className="py-16 lg:py-24 bg-gray-900" aria-labelledby="reviews-title">
       <div className="container mx-auto">
-        <h2 id="reviews-title" className="text-3xl lg:text-5xl font-bold text-white mb-12 text-left">
+        <h2 id="reviews-title" className="text-3xl lg:text-4xl font-semibold text-white mb-12 text-left">
           Відгуки клієнтів
         </h2>
 

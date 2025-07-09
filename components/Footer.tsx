@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
   }
 
   return (
-    <footer className="bg-black pb-16">
+    <footer className="pt-16 pb-16 bg-gradient-to-br from-[#050505] via-[#0a0a0a] to-[#121212]">
       <div className="container mx-auto">
         <div className="flex items-center pb-12 pl-6">
           <Image src={LogoFooter} alt="Logo"  />
@@ -68,19 +68,19 @@ const Footer: React.FC = () => {
           <div>
             <div className="space-y-4">
               <h3 className="text-white font-semibold text-lg mb-4">Контакти</h3>
-              <div className="flex items-start space-x-3">
+              <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
                 <a href="tel:+380636644132" className="text-gray-400 hover:text-white transition-colors">
                   +38 063 664 41 32
                 </a>
               </div>
-              <div className="flex items-start space-x-3">
+              <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
                 <a href="mailto:obelisk79011@gmail.com" className="text-gray-400 hover:text-white transition-colors">
                   obelisk79011@gmail.com
                 </a>
               </div>
-              <div className="flex items-start space-x-3">
+              <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
                 <a href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-400 cursor-pointer hover:text-white transition-colors">Львів, вул. Шота Руставелі 13</a>
               </div>

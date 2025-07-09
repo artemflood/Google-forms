@@ -59,10 +59,11 @@ const Services: React.FC = () => {
   ]
 
   return (
-    <section id="services" className="h-screen flex items-center bg-gray-900" aria-labelledby="services-title">
+    <section id="services" className="h-screen flex items-center bg-gradient-to-b from-[#1e2126] via-[#181b20] to-[#111216]
+" aria-labelledby="services-title">
       <div className="container mx-auto">
         <div className="text-center mb-16">
-          <h2 id="services-title" className="text-3xl lg:text-5xl font-bold text-white mb-6">
+          <h2 id="services-title" className="text-3xl lg:text-4xl font-semibold text-white mb-6">
             Мрійте, бо все інше входить в наші послуги:
           </h2>
         </div>
@@ -71,16 +72,20 @@ const Services: React.FC = () => {
           {services.map((service) => {
             const IconComponent = service.icon
             return (
-              <div key={service.id} className="group" role="listitem">
-                <div className="bg-black p-6 rounded-xl hover:bg-gray-800 transition-all duration-300 border border-gray-800 hover:border-gray-600 h-full flex flex-col relative overflow-hidden">
-                  <div className="rounded-xl mb-4 mx-auto flex items-center justify-center w-16 h-16 bg-gray-800 group-hover:bg-gray-700 transition-colors">
-                    <IconComponent className="w-8 h-8 text-white" aria-hidden="true" />
+              <div key={service.id} className="group transition-transform hover:-translate-y-1" role="listitem">
+                <div
+                  className="bg-[#0d0e10] p-6 rounded-2xl border border-[#1a1b1f] group-hover:border-[#2a2b2f] transition-all duration-300 shadow-[0_0_4px_#070708] hover:shadow-[0_0_8px_#121316] h-full flex flex-col justify-between items-center"
+                  aria-label={`Послуга: ${service.title}`}
+                >
+                  <div className="mb-4 rounded-xl flex items-center justify-center w-20 h-20 bg-[#141518] group-hover:bg-[#1e1f22] transition-colors">
+                    <IconComponent className="w-10 h-10 text-white" aria-hidden="true" focusable="false" />
                   </div>
-                  <h3 className="text-center text-lg font-semibold text-white mb-3 leading-tight">{service.title}</h3>
-                  <p className="text-center text-gray-300 leading-relaxed text-sm flex-grow">{service.description}</p>
-                  <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-gray-700 to-gray-600 group-hover:from-white group-hover:to-gray-300 transition-all duration-300"></div>
+                  <h3 className="text-base font-semibold text-white mb-2 leading-tight text-center">{service.title}</h3>
+                  <p className="text-sm text-gray-300 text-center">{service.description}</p>
                 </div>
               </div>
+
+
             )
           })}
         </div>
