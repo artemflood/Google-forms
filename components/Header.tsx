@@ -27,7 +27,7 @@ const Header: React.FC = () => {
           </div>
           <button
             onClick={() => scrollToSection("contact")}
-            className="absolute  right-0 hidden lg:block px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300"
+            className="absolute  right-0 hidden lg:block px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 font-light"
           >
             Хочу ремонт
           </button>
@@ -46,20 +46,20 @@ const Header: React.FC = () => {
                 onClick={() => scrollToSection("advantages")}
                 className="text-white hover:text-gray-300 transition-colors text-left"
               >
-                Про нас
+                Чому ми?
               </button>
               <button
                 onClick={() => scrollToSection("services")}
                 className="text-white hover:text-gray-300 transition-colors text-left"
               >
-                Послуги
+                Наші послуги
               </button>
-              <button
+             {/* <button
                 onClick={() => scrollToSection("portfolio")}
                 className="text-white hover:text-gray-300 transition-colors text-left"
               >
                 Портфоліо
-              </button>
+              </button>*/}
               <button
                 onClick={() => scrollToSection("contact")}
                 className="text-white hover:text-gray-300 transition-colors text-left"

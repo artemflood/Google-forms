@@ -1,3 +1,4 @@
+/*
 import emailjs from "emailjs-com"
 import type { ContactFormData } from "@/types"
 
@@ -93,3 +94,4 @@ export const testEmailJSConfig = (): boolean => {
 if (typeof window !== "undefined" && isConfigured) {
   emailjs.init(PUBLIC_KEY)
 }
+*/

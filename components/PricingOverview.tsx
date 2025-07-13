@@ -1,25 +1,19 @@
 "use client"
 
-import type React from "react"
+import { FC } from "react"
+import { pricingOptions } from '@/utils/priceHelper';
 
 interface PricingOverviewProps {
   activeId: string
   setActiveId: (id: string) => void
 }
 
-const PricingOverview: React.FC<PricingOverviewProps> = ({ activeId, setActiveId }) => {
-  const pricingOptions = [
-    { id: "pricing-basic", price: "550$", label: "м²" },
-    { id: "pricing-standard", price: "850$", label: "м²" },
-    { id: "pricing-premium", price: "1300-1500$", label: "м²" },
-  ]
+const PricingOverview: FC<PricingOverviewProps> = ({ activeId, setActiveId }) => {
 
   return (
-    <section id="pricing" className="py-12 lg:py-12 bg-gradient-to-br from-[#050505] via-[#0a0a0a] to-[#121212]
-">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section id="pricing" className="py-8 h-full bg-gradient-to-br from-[#050505] via-[#0a0a0a] to-[#121212]">
+      <div className="container mx-auto">
         <h2 className="text-3xl lg:text-4xl font-semibold text-white mb-12">Що входить у вартість:</h2>
-
         <div className="space-y-4 w-full">
           {pricingOptions.map((option, index) => (
             <button

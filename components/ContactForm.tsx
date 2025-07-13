@@ -1,13 +1,13 @@
 "use client"
 
-import type React from "react"
+import { FC } from "react"
 import { useState, useRef } from "react"
-import { Phone, Mail, MapPin, AlertCircle, CheckCircle, Calendar, FileText, ChevronDown } from "lucide-react"
+import { Phone, Mail, MapPin, AlertCircle, CheckCircle, FileText, ChevronDown } from "lucide-react"
 import { ContactFormData, sendEmailAction } from '@/app/actions/email'
 
 
 
-const ContactForm: React.FC = () => {
+const ContactForm: FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: "",
     phone: "+380",
@@ -199,7 +199,7 @@ const ContactForm: React.FC = () => {
   }
 
   return (
-    <section id="contact" className="py-16 lg:py-24 bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="contact-title">
+    <section id="contact" className="py-8 lg:py-24 bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="contact-title">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
@@ -209,9 +209,7 @@ const ContactForm: React.FC = () => {
             </h2>
           </div>
         </div>
-
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
           <div>
             <form
               ref={formRef}
@@ -220,7 +218,6 @@ const ContactForm: React.FC = () => {
               noValidate
               aria-label="Форма попереднього замовлення ремонту"
             >
-              {/* 1. ПІБ або назва організації */}
               <div>
                 <label htmlFor="fullName" className="block text-white font-medium mb-3 text-lg">
                   1. ПІБ або назва організації: <span className="text-red-400">*</span>
@@ -235,7 +232,7 @@ const ContactForm: React.FC = () => {
                   aria-required="true"
                   aria-invalid={errors.fullName ? "true" : "false"}
                   aria-describedby={errors.fullName ? "fullName-error" : undefined}
-                  className={`w-full px-4 py-3 bg-black border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                  className={`bg-black/50 font-light w-full px-4 py-3 border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                     errors.fullName ? "border-red-500" : "border-gray-700 focus:border-white"
                   }`}
                   placeholder="Введіть ваше ПІБ або назву організації"
@@ -243,7 +240,7 @@ const ContactForm: React.FC = () => {
                 {errors.fullName && (
                   <p
                     id="fullName-error"
-                    className="mt-2 text-red-400 text-sm flex items-center"
+                    className="font-light mt-2 text-red-400 text-sm flex items-center"
                     role="alert"
                     aria-live="polite"
                   >
@@ -252,8 +249,6 @@ const ContactForm: React.FC = () => {
                   </p>
                 )}
               </div>
-
-              {/* 2. Контактний номер телефону */}
               <div>
                 <label htmlFor="phone" className="block text-white font-medium mb-3 text-lg">
                   2. Контактний номер телефону: <span className="text-red-400">*</span>
@@ -269,21 +264,16 @@ const ContactForm: React.FC = () => {
                     aria-required="true"
                     aria-invalid={errors.phone ? "true" : "false"}
                     aria-describedby={errors.phone ? "phone-error" : "phone-help"}
-                    className={`w-full px-4 py-3 bg-black border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                    className={`bg-black/50 font-light w-full px-4 py-3 c border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                       errors.phone ? "border-red-500" : "border-gray-700 focus:border-white"
                     }`}
                     placeholder="+380…"
                   />
                 </div>
-                {!errors.phone && (
-                  <p id="phone-help" className="mt-1 text-gray-400 text-sm">
-                    +380953181292
-                  </p>
-                )}
                 {errors.phone && (
                   <p
                     id="phone-error"
-                    className="mt-2 text-red-400 text-sm flex items-center"
+                    className="font-light mt-2 text-red-400 text-sm flex items-center"
                     role="alert"
                     aria-live="polite"
                   >
@@ -292,8 +282,6 @@ const ContactForm: React.FC = () => {
                   </p>
                 )}
               </div>
-
-              {/* 3. Тип приміщення */}
               <div>
                 <label htmlFor="premiseType" className="block text-white font-medium mb-3 text-lg">
                   3. Тип приміщення: <span className="text-red-400">*</span>
@@ -308,7 +296,7 @@ const ContactForm: React.FC = () => {
                     aria-required="true"
                     aria-invalid={errors.premiseType ? "true" : "false"}
                     aria-describedby={errors.premiseType ? "premiseType-error" : undefined}
-                    className={`w-full px-4 py-3 bg-black border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                    className={`font-light w-full px-4 py-3 bg-black/50 border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                       errors.premiseType ? "border-red-500" : "border-gray-700 focus:border-white"
                     } ${!formData.premiseType ? "text-gray-400" : "text-white"}`}
                   >
@@ -328,7 +316,7 @@ const ContactForm: React.FC = () => {
                       value={formData.otherPremiseType || ""}
                       onChange={handleInputChange}
                       placeholder="Вкажіть тип приміщення"
-                      className={`w-full px-4 py-3 bg-black border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                      className={`font-light w-full px-4 py-3 bg-black/50 border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                         errors.otherPremiseType ? "border-red-500" : "border-gray-700 focus:border-white"
                       }`}
                     />
@@ -337,7 +325,7 @@ const ContactForm: React.FC = () => {
                 {errors.premiseType && (
                   <p
                     id="premiseType-error"
-                    className="mt-2 text-red-400 text-sm flex items-center"
+                    className="font-light mt-2 text-red-400 text-sm flex items-center"
                     role="alert"
                     aria-live="polite"
                   >
@@ -346,14 +334,12 @@ const ContactForm: React.FC = () => {
                   </p>
                 )}
                 {errors.otherPremiseType && (
-                  <p className="mt-2 text-red-400 text-sm flex items-center" role="alert" aria-live="polite">
+                  <p className="font-light mt-2 text-red-400 text-sm flex items-center" role="alert" aria-live="polite">
                     <AlertCircle className="w-4 h-4 mr-1" aria-hidden="true" />
                     {errors.otherPremiseType}
                   </p>
                 )}
               </div>
-
-              {/* 4. Характеристика будівлі */}
               <div>
                 <label htmlFor="buildingType" className="block text-white font-medium mb-3 text-lg">
                   4. Характеристика будівлі: <span className="text-red-400">*</span>
@@ -368,7 +354,7 @@ const ContactForm: React.FC = () => {
                     aria-required="true"
                     aria-invalid={errors.buildingType ? "true" : "false"}
                     aria-describedby={errors.buildingType ? "buildingType-error" : undefined}
-                    className={`w-full px-4 py-3 bg-black border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                    className={`font-light w-full px-4 py-3 bg-black/50 border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                       errors.buildingType ? "border-red-500" : "border-gray-700 focus:border-white"
                     } ${!formData.buildingType ? "text-gray-400" : "text-white"}`}
                   >
@@ -383,7 +369,7 @@ const ContactForm: React.FC = () => {
                 {errors.buildingType && (
                   <p
                     id="buildingType-error"
-                    className="mt-2 text-red-400 text-sm flex items-center"
+                    className="font-light mt-2 text-red-400 text-sm flex items-center"
                     role="alert"
                     aria-live="polite"
                   >
@@ -392,8 +378,6 @@ const ContactForm: React.FC = () => {
                   </p>
                 )}
               </div>
-
-              {/* 5. Демонтаж */}
               <div>
                 <label htmlFor="needsDemolition" className="block text-white font-medium mb-3 text-lg">
                   5. Чи потрібен демонтаж у приміщенні? <span className="text-red-400">*</span>
@@ -408,7 +392,7 @@ const ContactForm: React.FC = () => {
                     aria-required="true"
                     aria-invalid={errors.needsDemolition ? "true" : "false"}
                     aria-describedby={errors.needsDemolition ? "needsDemolition-error" : undefined}
-                    className={`w-full px-4 py-3 bg-black border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                    className={`font-light w-full px-4 py-3 bg-black/50 border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                       errors.needsDemolition ? "border-red-500" : "border-gray-700 focus:border-white"
                     } ${!formData.needsDemolition ? "text-gray-400" : "text-white"}`}
                   >
@@ -428,7 +412,7 @@ const ContactForm: React.FC = () => {
                       onChange={handleInputChange}
                       rows={3}
                       placeholder="Вкажіть, що саме потрібно демонтувати (стіни, підлога, сантехніка, електрика тощо)..."
-                      className={`w-full px-4 py-3 max-h-24 min-h-24 bg-black border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 resize-vertical ${
+                      className={`font-light w-full px-4 py-3 max-h-24 min-h-24 bg-black/50 border rounded-lg text-white placeholder-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 resize-vertical ${
                         errors.demolitionDetails ? "border-red-500" : "border-gray-700 focus:border-white"
                       }`}
                     />
@@ -437,7 +421,7 @@ const ContactForm: React.FC = () => {
                 {errors.needsDemolition && (
                   <p
                     id="needsDemolition-error"
-                    className="mt-2 text-red-400 text-sm flex items-center"
+                    className="font-light mt-2 text-red-400 text-sm flex items-center"
                     role="alert"
                     aria-live="polite"
                   >
@@ -446,14 +430,12 @@ const ContactForm: React.FC = () => {
                   </p>
                 )}
                 {errors.demolitionDetails && (
-                  <p className="mt-2 text-red-400 text-sm flex items-center" role="alert" aria-live="polite">
+                  <p className="font-light mt-2 text-red-400 text-sm flex items-center" role="alert" aria-live="polite">
                     <AlertCircle className="w-4 h-4 mr-1" aria-hidden="true" />
                     {errors.demolitionDetails}
                   </p>
                 )}
               </div>
-
-              {/* 6. Дизайн-проєкт */}
               <div>
                 <label htmlFor="hasDesignProject" className="block text-white font-medium mb-3 text-lg">
                   6. Чи є у вас розроблений дизайн-проєкт? <span className="text-red-400">*</span>
@@ -468,7 +450,7 @@ const ContactForm: React.FC = () => {
                     aria-required="true"
                     aria-invalid={errors.hasDesignProject ? "true" : "false"}
                     aria-describedby={errors.hasDesignProject ? "hasDesignProject-error" : undefined}
-                    className={`w-full px-4 py-3 bg-black border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                    className={`font-light w-full px-4 py-3 bg-black/50 border rounded-lg text-white appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 ${
                       errors.hasDesignProject ? "border-red-500" : "border-gray-700 focus:border-white"
                     } ${!formData.hasDesignProject ? "text-gray-400" : "text-white"}`}
                   >
@@ -483,7 +465,7 @@ const ContactForm: React.FC = () => {
                 {errors.hasDesignProject && (
                   <p
                     id="hasDesignProject-error"
-                    className="mt-2 text-red-400 text-sm flex items-center"
+                    className="font-light mt-2 text-red-400 text-sm flex items-center"
                     role="alert"
                     aria-live="polite"
                   >
@@ -492,15 +474,13 @@ const ContactForm: React.FC = () => {
                   </p>
                 )}
               </div>
-
-              {/* 7. Терміни з календариками */}
               <div>
                 <div className="block text-white font-medium mb-4 text-lg">
                   7. Бажані терміни початку та завершення ремонту:
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="startDate" className="block text-gray-300 mb-3 font-medium">
+                    <label htmlFor="startDate" className="block text-gray-300 mb-3 font-light">
                       Початок:
                     </label>
                     <div className="relative">
@@ -511,13 +491,13 @@ const ContactForm: React.FC = () => {
                         value={formData.startDate}
                         onChange={handleInputChange}
                         min={getTodayDate()}
-                        className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white focus:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                        className="font-light w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg text-white focus:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:cursor-pointer"
                         placeholder="_ / _ / 20_"
                       />
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="endDate" className="block text-gray-300 mb-3 font-medium">
+                    <label htmlFor="endDate" className="block text-gray-300 mb-3 font-light">
                     Завершення:
                     </label>
                     <div className="relative">
@@ -528,15 +508,13 @@ const ContactForm: React.FC = () => {
                         value={formData.endDate}
                         onChange={handleInputChange}
                         min={formData.startDate || getTodayDate()}
-                        className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white focus:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                        className="font-light w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg text-white focus:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:cursor-pointer"
                         placeholder="_ / _ / 20___"
                       />
                     </div>
                   </div>
                 </div>
               </div>
-
-              {/* 8. Додатковий коментар */}
               <div>
                 <label htmlFor="additionalComment" className="block text-white font-medium mb-3 text-lg">
                   8. Додатковий коментар
@@ -547,15 +525,14 @@ const ContactForm: React.FC = () => {
                   value={formData.additionalComment}
                   onChange={handleInputChange}
                   rows={4}
-                  className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors resize-vertical"
+                  className="max-h-24 min-h-24 font-light w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors resize-vertical"
                   placeholder="Розкажіть про ваші побажання, особливості проекту, бюджет або інші важливі деталі..."
                 />
               </div>
-
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 flex items-center justify-center"
+                className="w-full px-8 py-4 bg-white text-black font-medium rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 flex items-center justify-center"
               >
                 {isSubmitting ? (
                   <>
@@ -570,7 +547,6 @@ const ContactForm: React.FC = () => {
                   "Відправити заявку"
                 )}
               </button>
-
               {submitStatus === "success" && (
                 <div
                   className="p-4 bg-green-900/50 border border-green-700 rounded-lg flex items-start"
@@ -584,7 +560,6 @@ const ContactForm: React.FC = () => {
                   </div>
                 </div>
               )}
-
               {submitStatus === "error" && (
                 <div
                   className="p-4 bg-red-900/50 border border-red-700 rounded-lg flex items-start"
@@ -601,11 +576,10 @@ const ContactForm: React.FC = () => {
             </form>
           </div>
 
-          {/* Contact Information */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl !font-semibold text-white mb-6">Контактна інформація</h3>
-              <address className="space-y-4 not-italic">
+              <h3 className="text-2xl font-medium text-white mb-6">Контактна інформація</h3>
+              <address className="space-y-4 not-italic font-light">
                 <div className="flex items-start space-x-4">
                   <Phone className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
                   <div>
@@ -645,8 +619,8 @@ const ContactForm: React.FC = () => {
             </div>
 
             <div className="bg-black/50 p-6 rounded-lg border border-gray-800">
-              <h3 className="text-xl font-bold text-white mb-4">Режим роботи</h3>
-              <div className="space-y-2 text-gray-300">
+              <h3 className="text-xl font-medium text-white mb-4">Режим роботи</h3>
+              <div className="space-y-2 text-gray-300 font-light">
                 <p className="flex justify-between">
                   <span>Понеділок - П'ятниця:</span>
                   <time>9:00 - 18:00</time>
@@ -663,12 +637,12 @@ const ContactForm: React.FC = () => {
             </div>
 
             <div className="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
-              <h3 className="text-xl font-bold text-white mb-4">Безкоштовна консультація</h3>
-              <p className="text-gray-300 leading-relaxed">
+              <h3 className="text-xl font-medium text-white mb-4">Безкоштовна консультація</h3>
+              <p className="text-gray-300 leading-relaxed font-light">
                 Наш спеціаліст безкоштовно приїде на об'єкт, проведе заміри, розрахує вартість робіт та надасть
                 професійні рекомендації.
               </p>
-              <div className="mt-4 flex items-center text-green-400">
+              <div className="mt-4 flex items-center text-green-400 font-light">
                 <CheckCircle className="w-5 h-5 mr-2" aria-hidden="true" />
                 <span className="text-sm font-medium">Виїзд протягом 24 годин</span>
               </div>
