@@ -1,4 +1,4 @@
-import Logo from './logo.svg';
+import Logo from './logo_obelisk.svg';
 import LogoFooter from './logo_footer.svg';
 import Background from './background.png';
 import BackgroundLight from './background_light.png';
