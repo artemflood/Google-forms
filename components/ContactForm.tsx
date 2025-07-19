@@ -199,7 +199,7 @@ const ContactForm: FC = () => {
   }
 
   return (
-    <section id="contact" className="py-8 lg:py-24 bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="contact-title">
+    <section id="contact" className="py-8 lg:py-16 bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="contact-title">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">

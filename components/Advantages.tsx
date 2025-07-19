@@ -6,7 +6,7 @@ import { advantages } from '@/utils/advantagesHelper';
 
 const Advantages: FC = () => {
   return (
-    <section id="advantages" className="py-8 lg:py-0 h-full lg:h-screen flex items-center bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="advantages-title">
+    <section id="advantages" className="py-8 lg:py-4 min-h-screen  flex items-center bg-gradient-to-b from-[#111216] via-[#181b20] to-[#1e2126]" aria-labelledby="advantages-title">
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 id="advantages-title" className="text-3xl lg:text-4xl font-semibold text-white mb-6">

@@ -26,7 +26,7 @@ const HomePage: React.FC = () => {
 
   return (
     <Provider store={store}>
-      <div className="min-h-screen bg-black">
+      <div className="bg-black">
         <Header />
         <main>
           <Hero />

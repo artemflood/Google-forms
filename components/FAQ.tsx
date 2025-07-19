@@ -13,7 +13,7 @@ const FAQ: FC = () => {
   }
 
   return (
-    <section id="faq" className="py-8 lg:py-24 bg-gradient-to-b from-[#1e2126] via-[#181b20] to-[#111216]">
+    <section id="faq" className="py-8 lg:py-16 bg-gradient-to-b from-[#1e2126] via-[#181b20] to-[#111216]">
       <div className="container mx-auto">
         <h2 className="text-3xl lg:text-4xl text-white mb-12 text-center font-semibold">Найпопулярніші запитання про ремонт квартири</h2>
         <div className="w-full space-y-4">
