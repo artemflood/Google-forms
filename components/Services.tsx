@@ -5,7 +5,7 @@ import { services } from '@/utils/servicesHelper';
 
 const Services: FC = () => {
   return (
-    <section id="services" className="py-8 lg:py-0  min-h-screen flex items-center bg-gradient-to-b from-[#1e2126] via-[#181b20] to-[#111216]" aria-labelledby="services-title">
+    <section id="services" className="py-8 lg:py-4  min-h-screen flex items-center bg-gradient-to-b from-[#1e2126] via-[#181b20] to-[#111216]" aria-labelledby="services-title">
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 id="services-title" className="text-3xl lg:text-4xl font-semibold text-white mb-6">
