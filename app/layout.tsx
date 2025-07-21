@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://obelisk-renovation.com"),
   title: "OBELISK - Ремонт квартир під ключ у Львові | Професійні ремонтні роботи",
   icons: {
-    icon: './public/favicon.ico',
+    icon: './public/icons/favicon.ico',
   },
   description:
     "OBELISK - професійна компанія з ремонту квартир під ключ у Львові. Косметичний та капітальний ремонт, дизайн-проєкти, гарантія до 5 років. ☎️ +38 066 675 37 37",
