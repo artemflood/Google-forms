@@ -16,6 +16,15 @@ const Footer: FC = () => {
     }
   }
 
+  const scrollToSectionF = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (element) {
+      const yOffset = -96 // зміщення вгору на 96 пікселів
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({ top: y, behavior: "smooth" })
+    }
+  }
+
   return (
     <footer className="pt-16 pb-16 bg-gradient-to-br from-[#050505] via-[#0a0a0a] to-[#121212]">
       <div className="container mx-auto">
@@ -50,10 +59,10 @@ const Footer: FC = () => {
               <button onClick={() => scrollToSection("hero")} className="block text-gray-400 hover:text-white transition-colors">
                 Про нас
               </button>
-              <button onClick={() => scrollToSection("pricing")} className="block text-gray-400 hover:text-white transition-colors">
+              <button onClick={() => scrollToSectionF("pricing")} className="block text-gray-400 hover:text-white transition-colors">
                 Вартість
               </button>
-              <button onClick={() => scrollToSection("contact")} className="block text-gray-400 hover:text-white transition-colors">
+              <button onClick={() => scrollToSectionF("contact")} className="block text-gray-400 hover:text-white transition-colors">
                 Отримати консультацію
               </button>
             </nav>
