@@ -5,7 +5,7 @@ import { FC } from 'react'
 import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { StaticImageData } from 'next/image'
-import { pricingPlans } from '@/utils/priceHelper';
+import { pricingPlans } from '@/src/utils/priceHelper';
 
 interface PricingDetailProps {
   id: string
@@ -49,7 +49,6 @@ const PricingDetail: FC<PricingDetailProps> = ({ id, price, title, features, ima
               </h3>
               <h4 className="text-xl lg:text-2xl font-light text-gray-300 mb-6">{title}</h4>
             </div>
-
             <ul className="space-y-3 mb-8 font-light">
               {features.map((feature, index) => (
                 <li key={index} className="flex items-start text-gray-300">
@@ -58,16 +57,12 @@ const PricingDetail: FC<PricingDetailProps> = ({ id, price, title, features, ima
                 </li>
               ))}
             </ul>
-
             <button
               onClick={scrollToContact}
-              className="w-full lg:w-fit px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg font-light"
-            >
+              className="w-full lg:w-fit px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg font-light">
               Залишити заявку
             </button>
           </div>
-
-          {/* Right Side - Carousel */}
           <div className="relative">
             <div className="aspect-[4/3] bg-gray-800 rounded-lg overflow-hidden">
               <img
@@ -79,15 +74,13 @@ const PricingDetail: FC<PricingDetailProps> = ({ id, price, title, features, ima
             <button
               onClick={prevImage}
               className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors"
-              aria-label="Попереднє фото"
-            >
+              aria-label="Попереднє фото">
               <ChevronLeft size={24} />
             </button>
             <button
               onClick={nextImage}
               className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors"
-              aria-label="Наступне фото"
-            >
+              aria-label="Наступне фото">
               <ChevronRight size={24} />
             </button>
             <div className="flex justify-center mt-4 space-x-2">

@@ -10,21 +10,18 @@ const Portfolio: React.FC = () => {
   const { projects } = useSelector((state: RootState) => state.portfolio)
   const [showAll, setShowAll] = useState(false)
 
-  // Показуємо тільки 6 проектів спочатку
+
   const displayedProjects = showAll ? projects : projects.slice(0, 6)
   const remainingCount = projects.length - 6
 
   const openProjectPage = (projectId: number) => {
-    // Відкриваємо в новій вкладці
     window.open(`/project/${projectId}`, "_blank")
   }
 
   const handleProjectClick = (e: React.MouseEvent, projectId: number) => {
-    // Перевіряємо чи натиснуто Ctrl/Cmd для відкриття в новій вкладці
     if (e.ctrlKey || e.metaKey) {
       window.open(`/project/${projectId}`, "_blank")
     } else {
-      // За замовчуванням відкриваємо в новій вкладці
       openProjectPage(projectId)
     }
   }
@@ -38,8 +35,6 @@ const Portfolio: React.FC = () => {
 
   const toggleShowAll = () => {
     setShowAll(!showAll)
-
-    // Якщо згортаємо список, прокручуємо до початку секції
     if (showAll) {
       const element = document.getElementById("portfolio")
       if (element) {
@@ -55,8 +50,6 @@ const Portfolio: React.FC = () => {
           <h2 id="portfolio-title" className="text-3xl lg:text-4xl font-semibold text-white">
           Портфоліо
           </h2>
-
-          {/* Статистика проектів */}
           <div className="hidden md:flex items-center space-x-4 text-gray-400">
             <div className="flex items-center space-x-2">
               <Grid className="w-5 h-5" />
@@ -66,8 +59,6 @@ const Portfolio: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {displayedProjects.map((project, index) => (
             <div
@@ -80,8 +71,7 @@ const Portfolio: React.FC = () => {
               aria-label={`Переглянути проект ${project.title}`}
               style={{
                 animationDelay: showAll ? `${(index % 6) * 100}ms` : `${index * 100}ms`,
-              }}
-            >
+              }}>
               <div className="bg-gray-900 rounded-lg overflow-hidden hover:bg-gray-800 transition-all duration-300 border border-gray-800 hover:border-gray-600 focus-within:ring-2 focus-within:ring-white focus-within:ring-offset-2 focus-within:ring-offset-black transform hover:scale-105">
                 <div className="aspect-[4/3] bg-gray-800 overflow-hidden relative">
                   <img
@@ -89,22 +79,17 @@ const Portfolio: React.FC = () => {
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-
-                  {/* Overlay з іконкою */}
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/20 backdrop-blur-sm rounded-full p-3">
                       <Eye className="w-6 h-6 text-white" />
                     </div>
                   </div>
-
-                  {/* Кількість фото */}
                   {project.images.length > 1 && (
                     <div className="absolute top-3 right-3 bg-black/70 text-white px-2 py-1 rounded-full text-xs">
                       {project.images.length} фото
                     </div>
                   )}
                 </div>
-
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-3">
                     <h3 className="text-xl font-semibold text-white group-hover:text-gray-300 transition-colors line-clamp-2">
@@ -115,7 +100,6 @@ const Portfolio: React.FC = () => {
                       aria-hidden="true"
                     />
                   </div>
-
                   <div className="space-y-2 text-sm text-gray-400">
                     <p className="flex items-center">
                       <span className="text-gray-300 font-medium min-w-[60px]">Локація:</span>
@@ -139,8 +123,6 @@ const Portfolio: React.FC = () => {
             </div>
           ))}
         </div>
-
-        {/* Show All/Show Less Button */}
         {projects.length > 6 && (
           <div className="text-center">
             <button
@@ -152,9 +134,6 @@ const Portfolio: React.FC = () => {
             </button>
           </div>
         )}
-
-
-        {/* Статистика внизу (для мобільних) */}
         <div className="md:hidden mt-12 bg-gray-900/50 p-6 rounded-lg border border-gray-800">
           <div className="grid grid-cols-2 gap-4 text-center">
             <div>

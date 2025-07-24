@@ -31,9 +31,7 @@ const Footer: FC = () => {
         <div className="flex justify-center md:justify-start pb-12">
           <Image src={LogoFooter} alt="Logo" />
         </div>
-
         <div className="w-full flex flex-col md:flex-row md:justify-between md:space-x-8 space-y-12 md:space-y-0 mb-12">
-          {/* Соціальні мережі */}
           <div className="flex flex-col items-start">
             <h3 className="text-white font-medium text-lg mb-4">Соціальні мережі</h3>
             <div className="space-x-4 flex">
@@ -51,8 +49,6 @@ const Footer: FC = () => {
               </a>
             </div>
           </div>
-
-          {/* Меню */}
           <div className="flex flex-col items-start">
             <h3 className="text-white font-medium text-lg mb-4">Меню</h3>
             <nav className="space-y-3 font-light">
@@ -67,8 +63,6 @@ const Footer: FC = () => {
               </button>
             </nav>
           </div>
-
-          {/* Контакти */}
           <div className="flex flex-col items-start">
             <h3 className="text-white font-medium text-lg mb-4">Контакти</h3>
             <div className="space-y-4 font-light">
@@ -93,8 +87,6 @@ const Footer: FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Підвал */}
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-center md:justify-between items-center text-center space-y-4 md:space-y-0">
             <p className="text-gray-400 text-sm font-light text-center w-full">

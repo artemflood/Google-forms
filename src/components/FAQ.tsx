@@ -3,7 +3,7 @@
 import { FC } from "react"
 import { useState } from "react"
 import { ChevronDown, ChevronUp } from "lucide-react"
-import { faqItems } from '@/utils/FAQHelper';
+import { faqItems } from '@/src/utils/FAQHelper';
 
 const FAQ: FC = () => {
   const [activeFAQ, setActiveFAQ] = useState<number | null>(null)

@@ -1,7 +1,7 @@
 "use client"
 
 import { FC } from "react"
-import { advantages } from '@/utils/advantagesHelper';
+import { advantages } from '@/src/utils/advantagesHelper';
 
 
 const Advantages: FC = () => {
@@ -13,7 +13,6 @@ const Advantages: FC = () => {
             Обирайте компанію OBELISK, бо ми:
           </h2>
         </div>
-
         <div className="grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
           {advantages.map((advantage) => {
             const IconComponent = advantage.icon

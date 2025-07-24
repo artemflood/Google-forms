@@ -3,7 +3,7 @@
 import type React from "react"
 import { Provider } from "react-redux"
 import { store } from "@/store"
-import ProjectPage from "@/components/ProjectPage"
+import ProjectPage from "@/src/components/ProjectPage"
 
 interface ProjectPageProps {
   params: {

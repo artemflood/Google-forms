@@ -18,8 +18,7 @@ const Hero: FC = () => {
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
-      className="min-h-screen py-8 bg-gradient-to-br from-gray-900 via-black to-gray-800 relative overflow-hidden flex items-center"
-    >
+      className="min-h-screen py-8 bg-gradient-to-br from-gray-900 via-black to-gray-800 relative overflow-hidden flex items-center">
       <div className="absolute inset-0 opacity-10" aria-hidden="true">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gray-400 rounded-full blur-3xl"></div>
@@ -68,14 +67,12 @@ const Hero: FC = () => {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={() => scrollToSection("pricing")}
-              className="px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg font-light"
-            >
+              className="px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg font-light">
               Вартість
             </button>
             <button
               onClick={() => scrollToSection("contact")}
-              className="px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg font-light"
-            >
+              className="px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg font-light">
               Контакти
             </button>
           </div>

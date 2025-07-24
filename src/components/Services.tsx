@@ -1,7 +1,7 @@
 "use client"
 
 import { FC } from "react"
-import { services } from '@/utils/servicesHelper';
+import { services } from '@/src/utils/servicesHelper';
 
 const Services: FC = () => {
   return (

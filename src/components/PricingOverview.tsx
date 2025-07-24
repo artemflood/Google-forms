@@ -1,7 +1,7 @@
 "use client"
 
 import { FC } from "react"
-import { pricingOptions } from '@/utils/priceHelper';
+import { pricingOptions } from '@/src/utils/priceHelper';
 
 interface PricingOverviewProps {
   activeId: string
@@ -21,8 +21,7 @@ const PricingOverview: FC<PricingOverviewProps> = ({ activeId, setActiveId }) =>
               onClick={() => setActiveId(option.id)}
               className={`w-full text-left border-b pb-6 transition-colors group ${
                 activeId === option.id ? "border-gray-500" : "border-gray-700 hover:border-gray-500"
-              }`}
-            >
+              }`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <span className="text-gray-400 text-lg mr-4">{String(index + 1).padStart(2, "0")}.</span>

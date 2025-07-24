@@ -2,10 +2,16 @@
 
 import { FC } from "react"
 import { useState, useRef } from "react"
-import { Phone, Mail, MapPin, AlertCircle, CheckCircle, FileText, ChevronDown } from "lucide-react"
+import { AlertCircle, CheckCircle, FileText, ChevronDown, Check } from 'lucide-react';
 import { ContactFormData, sendEmailAction } from '@/app/actions/email'
-
-
+import Contact from 'src/components/ContactForm/Contact'
+import {
+  buildingTypes,
+  demolitionOptions,
+  designProjectOptions,
+  premiseTypes,
+  priorityOptions
+} from '@/src/utils/contactFormHelper';
 
 const ContactForm: FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -20,6 +26,7 @@ const ContactForm: FC = () => {
     startDate: "",
     endDate: "",
     additionalComment: "",
+    priorities: []
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
@@ -27,33 +34,7 @@ const ContactForm: FC = () => {
   const [errors, setErrors] = useState<Partial<ContactFormData>>({})
   const formRef = useRef<HTMLFormElement>(null)
 
-  const premiseTypes = [
-    { value: "", label: "Оберіть тип приміщення" },
-    { value: "apartment", label: "Квартира" },
-    { value: "apartments", label: "Апартаменти" },
-    { value: "house", label: "Приватний будинок" },
-    { value: "commercial", label: "Комерційне приміщення" },
-    { value: "other", label: "Інше" },
-  ]
 
-  const buildingTypes = [
-    { value: "", label: "Оберіть характеристику будівлі" },
-    { value: "new", label: "Новобудова" },
-    { value: "old", label: "Старий житловий фонд" },
-  ]
-
-  const demolitionOptions = [
-    { value: "", label: "Оберіть варіант" },
-    { value: "no", label: "Ні" },
-    { value: "yes", label: "Так" },
-  ]
-
-  const designProjectOptions = [
-    { value: "", label: "Оберіть варіант" },
-    { value: "yes", label: "Так" },
-    { value: "no", label: "Ні" },
-    { value: "inProgress", label: "У процесі розробки" },
-  ]
 
   const validateForm = (): boolean => {
     const newErrors: Partial<ContactFormData> = {}
@@ -98,10 +79,39 @@ const ContactForm: FC = () => {
     return Object.keys(newErrors).length === 0
   }
 
+  const handlePriorityChange = (value: string) => {
+    setFormData((prev) => {
+      let newPriorities = [...prev.priorities]
+
+      if (newPriorities.includes(value)) {
+        // Якщо вже вибрано, знімаємо
+        newPriorities = newPriorities.filter((p) => p !== value)
+      } else {
+        // Якщо не вибрано, додаємо
+        if (newPriorities.length >= 2) {
+          // Якщо вже 2 вибрано, видаляємо перший і додаємо новий
+          newPriorities = [newPriorities[1], value]
+        } else {
+          newPriorities.push(value)
+        }
+      }
+
+      return { ...prev, priorities: newPriorities }
+    })
+
+    if (errors.priorities) {
+      setErrors((prev) => ({ ...prev, priorities: undefined }))
+    }
+
+    if (submitStatus !== "idle") {
+      setSubmitStatus("idle")
+      setStatusMessage("")
+    }
+  }
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
 
-    // Спеціальна обробка для телефону
     if (name === "phone") {
       let phoneValue = value
       if (!phoneValue.startsWith("+380")) {
@@ -116,7 +126,6 @@ const ContactForm: FC = () => {
       setFormData((prev) => ({ ...prev, [name]: value }))
     }
 
-    // Очищуємо пов'язані поля
     if (name === "premiseType" && value !== "other") {
       setFormData((prev) => ({ ...prev, otherPremiseType: "" }))
     }
@@ -166,6 +175,7 @@ const ContactForm: FC = () => {
           startDate: "",
           endDate: "",
           additionalComment: "",
+          priorities: []
         })
         announceToScreenReader(result.message, "polite")
       } else {
@@ -474,9 +484,40 @@ const ContactForm: FC = () => {
                   </p>
                 )}
               </div>
-              <div>
+              <div >
+                <div className='mb-4'> <div className="block text-white font-medium mb-0 text-lg">
+                  7. Що для вас важливо: <span className="text-red-400">*</span>
+                </div>
+                  <p className="text-gray-400 text-sm mb-4">Оберіть максимум 2 варіанти</p>
+                  <div className="space-y-3">
+                    {priorityOptions.map((option) => (
+                      <label key={option.value} className="flex items-start space-x-3 cursor-pointer group">
+                        <div className="relative flex items-center justify-center mt-1">
+                          <input
+                            type="checkbox"
+                            checked={formData.priorities.includes(option.value)}
+                            onChange={() => handlePriorityChange(option.value)}
+                            className="sr-only"
+                          />
+                          <div
+                            className={`w-5 h-5 border-2 rounded transition-all duration-200 flex items-center justify-center ${
+                              formData.priorities.includes(option.value)
+                                ? "bg-white border-white"
+                                : "border-gray-400 group-hover:border-gray-300"
+                            }`}
+                          >
+                            {formData.priorities.includes(option.value) && <Check className="w-3 h-3 text-black" />}
+                          </div>
+                        </div>
+                        <div className="flex-1">
+                          <span className="text-white group-hover:text-gray-300 transition-colors">{option.label}</span>
+                        </div>
+                      </label>
+                    ))}
+                  </div></div>
+              <div className='mb-4'>
                 <div className="block text-white font-medium mb-4 text-lg">
-                  7. Бажані терміни початку та завершення ремонту:
+                  8. Бажані терміни початку та завершення ремонту:
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
@@ -517,7 +558,7 @@ const ContactForm: FC = () => {
               </div>
               <div>
                 <label htmlFor="additionalComment" className="block text-white font-medium mb-3 text-lg">
-                  8. Додатковий коментар
+                  9. Додатковий коментар
                 </label>
                 <textarea
                   id="additionalComment"
@@ -573,81 +614,16 @@ const ContactForm: FC = () => {
                   </div>
                 </div>
               )}
+                {errors.priorities && (
+                  <p className="mt-2 text-red-400 text-sm flex items-center" role="alert" aria-live="polite">
+                    <AlertCircle className="w-4 h-4 mr-1" aria-hidden="true" />
+                    {errors.priorities}
+                  </p>
+                )}
+              </div>
             </form>
           </div>
-
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-medium text-white mb-6">Контактна інформація</h3>
-              <address className="space-y-4 not-italic font-light">
-                <div className="flex items-start space-x-4">
-                  <Phone className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="text-white font-medium">Телефон</p>
-                    <a
-                      href="tel:+380666753737"
-                      className="text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded-sm"
-                      aria-label="Зателефонувати за номером +38 063 664 41 32"
-                    >
-                      +38 063 664 41 32
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <Mail className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="text-white font-medium">Email</p>
-                    <a
-                      href="mailto:obelisk79011@gmail.com"
-                      className="text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded-sm"
-                      aria-label="Написати листа на obelisk79011@gmail.com"
-                    >
-                      obelisk79011@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <MapPin className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="text-white font-medium">Адреса</p>
-                    <a href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-300">Львів, вул. Шота Руставелі 13</a>
-                  </div>
-                </div>
-              </address>
-            </div>
-
-            <div className="bg-black/50 p-6 rounded-lg border border-gray-800">
-              <h3 className="text-xl font-medium text-white mb-4">Режим роботи</h3>
-              <div className="space-y-2 text-gray-300 font-light">
-                <p className="flex justify-between">
-                  <span>Понеділок - П'ятниця:</span>
-                  <time>9:00 - 18:00</time>
-                </p>
-                <p className="flex justify-between">
-                  <span>Субота:</span>
-                  <time>10:00 - 16:00</time>
-                </p>
-                <p className="flex justify-between">
-                  <span>Неділя:</span>
-                  <span>вихідний</span>
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
-              <h3 className="text-xl font-medium text-white mb-4">Безкоштовна консультація</h3>
-              <p className="text-gray-300 leading-relaxed font-light">
-                Наш спеціаліст безкоштовно приїде на об'єкт, проведе заміри, розрахує вартість робіт та надасть
-                професійні рекомендації.
-              </p>
-              <div className="mt-4 flex items-center text-green-400 font-light">
-                <CheckCircle className="w-5 h-5 mr-2" aria-hidden="true" />
-                <span className="text-sm font-medium">Виїзд протягом 24 годин</span>
-              </div>
-            </div>
-          </div>
+          <Contact/>
         </div>
       </div>
     </section>

@@ -15,14 +15,15 @@ export interface ContactFormData {
   startDate: string
   endDate: string
   additionalComment: string
+  priorities: string[]
 }
 
 // Server-side environment variables (без NEXT_PUBLIC_)
-const SERVICE_ID = process.env.EMAILJS_SERVICE_ID || ""
-const TEMPLATE_ID = process.env.EMAILJS_TEMPLATE_ID || ""
-const PUBLIC_KEY = process.env.EMAILJS_PUBLIC_KEY || ""
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || ""
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || ""
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ""
 
-// Перевірка конфігурації на сервері
+
 const isConfigured = SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY
 
 export async function sendEmailAction(formData: ContactFormData): Promise<{ success: boolean; message: string }> {
@@ -45,6 +46,7 @@ export async function sendEmailAction(formData: ContactFormData): Promise<{ succ
       building_type: getBuildingTypeLabel(formData.buildingType),
       demolition_info: getDemolitionInfo(formData.needsDemolition, formData.demolitionDetails),
       design_project: getDesignProjectLabel(formData.hasDesignProject),
+      priorities: getPrioritiesLabel(formData.priorities), // Додаємо нове поле
       start_date: formData.startDate || "Не вказано",
       end_date: formData.endDate || "Не вказано",
       additional_comment: formData.additionalComment || "Без додаткових коментарів",
@@ -99,7 +101,7 @@ export async function sendEmailAction(formData: ContactFormData): Promise<{ succ
   }
 }
 
-// Функції для отримання читабельних назв
+
 const getPremiseTypeLabel = (premiseType: string, otherType?: string): string => {
   const types: Record<string, string> = {
     apartment: "Квартира",
@@ -133,4 +135,14 @@ const getDesignProjectLabel = (hasDesignProject: string): string => {
     inProgress: "У процесі розробки",
   }
   return labels[hasDesignProject] || hasDesignProject
+}
+
+const getPrioritiesLabel = (priorities: string[]): string => {
+  const priorityLabels: Record<string, string> = {
+    speed: "Швидкість виконання ремонту",
+    price: "Ціна виконання ремонту",
+    quality: "Висока якість виконання робіт",
+  }
+
+  return priorities.map((p) => priorityLabels[p] || p).join(", ") || "Не вказано"
 }
