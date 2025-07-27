@@ -3,7 +3,7 @@
 import type React from "react"
 import { useState } from "react"
 import { useSelector } from "react-redux"
-import type { RootState } from "@/store"
+import type { RootState } from "src/store"
 import { ExternalLink, Grid, Eye } from "lucide-react"
 
 const Portfolio: React.FC = () => {

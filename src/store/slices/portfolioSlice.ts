@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
-import type { Project } from "src/types"
+import type { Project } from "@/src/types"
 
 interface PortfolioState {
   projects: Project[]

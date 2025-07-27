@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react"
 import { Provider } from "react-redux"
-import { store } from "@/store"
+import { store } from "@/src/store"
 import Header from "@/src/components/Header"
 import Hero from "@/src/components/Hero"
 import PricingOverview from "@/src/components/PricingOverview"

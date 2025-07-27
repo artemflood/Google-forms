@@ -3,7 +3,7 @@
 import { FC } from "react"
 import { useState, useRef } from "react"
 import { AlertCircle, CheckCircle, FileText, ChevronDown, Check } from 'lucide-react';
-import { ContactFormData, sendEmailAction } from '@/app/actions/email'
+import { ContactFormData, sendEmailAction } from '@/src/app/actions/email'
 import Contact from 'src/components/ContactForm/Contact'
 import {
   buildingTypes,
@@ -202,7 +202,6 @@ const ContactForm: FC = () => {
     setTimeout(() => document.body.removeChild(announcement), 1000)
   }
 
-  // Функція для отримання мінімальної дати (сьогодні)
   const getTodayDate = () => {
     const today = new Date()
     return today.toISOString().split("T")[0]

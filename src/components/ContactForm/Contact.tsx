@@ -36,7 +36,8 @@ const Contact = () => {
             <MapPin className="w-6 h-6 text-white mt-1 flex-shrink-0" aria-hidden="true" />
             <div>
               <p className="text-white font-medium">Адреса</p>
-              <a href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-300">Львів, вул. Шота Руставелі 13</a>
+              <a target="_blank"
+                 rel="noopener noreferrer" href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-300">Львів, вул. Шота Руставелі 13</a>
             </div>
           </div>
         </address>

@@ -43,37 +43,27 @@ const Header: FC = () => {
             <Image src={Logo} alt="Logo"  />
           </div>
 <div className='flex'>  {/* Desktop Navigation */}
-  <nav className="pr-8 hidden lg:flex items-center space-x-8">
+  <nav className="pr-8 hidden lg:flex items-center space-x-8 z-100">
     <button
       onClick={() => scrollToSection("advantages")}
-      className="text-white hover:text-gray-300 transition-colors font-light"
+      className="text-white cursor-pointer hover:text-gray-300 transition-colors font-light w-full block"
     >
-      Чому ми
+      <label className='cursor-pointer'>Чому ми</label>
     </button>
     <button
       onClick={() => scrollToSection("services")}
-      className="text-white hover:text-gray-300 transition-colors font-light"
+      className="text-white cursor-pointer hover:text-gray-300 transition-colors font-light"
     >
       Наші послуги
     </button>
-    {/*<button
-              onClick={() => scrollToSection("portfolio")}
-              className="text-white hover:text-gray-300 transition-colors"
-            >
-              Портфоліо
-            </button>*/}
   </nav>
-
-  {/* CTA Button */}
   <button
     onClick={() => scrollToSection("contact")}
-    className="font-light hidden lg:block px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300"
+    className="font-light cursor-pointer hidden lg:block px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-black transition-all duration-300"
   >
     Хочу ремонт
-  </button></div>
-
-
-          {/* Mobile Menu Button */}
+  </button>
+</div>
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden text-white p-2 font-light"
@@ -82,26 +72,24 @@ const Header: FC = () => {
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="mt-4 lg:hidden bg-black/95  backdrop-blur-md">
-            <nav className="flex flex-col space-y-8 p-4">
+            <nav className="flex flex-col space-y-4 px-4 py-8">
               <button
                 onClick={() => scrollToSection("advantages")}
-                className="text-white hover:text-gray-300 transition-colors text-left font-light "
+                className="text-white hover:text-gray-300 transition-colors text-left font-light text-3xl h-24"
               >
                 Чому ми?
               </button>
               <button
                 onClick={() => scrollToSection("services")}
-                className="text-white hover:text-gray-300 transition-colors text-left font-light"
+                className="text-white hover:text-gray-300 transition-colors text-left font-light text-3xl h-24"
               >
                 Наші послуги
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
-                className="text-white hover:text-gray-300 transition-colors text-left font-light"
+                className="text-white hover:text-gray-300 transition-colors text-left font-light text-3xl h-24"
               >
                 Контакти
               </button>

@@ -35,16 +35,20 @@ const Footer: FC = () => {
           <div className="flex flex-col items-start">
             <h3 className="text-white font-medium text-lg mb-4">Соціальні мережі</h3>
             <div className="space-x-4 flex">
-              <a title="YouTube" href="https://www.youtube.com/@OBELISK_79011" className="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+              <a target="_blank"
+                 rel="noopener noreferrer" title="YouTube" href="https://www.youtube.com/@OBELISK_79011" className="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
                 <FaYoutube className="w-6 h-6" />
               </a>
-              <a title="Linkedin" href="https://www.linkedin.com/in/obelisk-%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D1%96%D1%8F-78039636b/" className="text-gray-400 hover:text-white transition-colors" aria-label="Linkedin">
+              <a target="_blank"
+                 rel="noopener noreferrer" title="Linkedin" href="https://www.linkedin.com/in/obelisk-%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D1%96%D1%8F-78039636b/" className="text-gray-400 hover:text-white transition-colors" aria-label="Linkedin">
                 <AiOutlineLinkedin className="w-6 h-6" />
               </a>
-              <a title="TikTok" href="https://www.tiktok.com/@obelisk_remont?_t=ZM-8xk2M585ZDS&_r=1" className="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
+              <a target="_blank"
+                 rel="noopener noreferrer" title="TikTok" href="https://www.tiktok.com/@obelisk_remont?_t=ZM-8xk2M585ZDS&_r=1" className="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
                 <AiFillTikTok className="w-6 h-6" />
               </a>
-              <a title="Instagram" href="https://www.instagram.com/obelisk_79011/" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+              <a target="_blank"
+                 rel="noopener noreferrer" title="Instagram" href="https://www.instagram.com/obelisk.remont.lviv?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
                 <FaInstagram className="w-6 h-6" />
               </a>
             </div>
@@ -80,7 +84,8 @@ const Footer: FC = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                <a href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-400 hover:text-white transition-colors">
+                <a target="_blank"
+                   rel="noopener noreferrer" href='https://maps.app.goo.gl/duFjy3enyZq6YScM9' className="text-gray-400 hover:text-white transition-colors">
                   Львів, вул. Шота Руставелі 13
                 </a>
               </div>
