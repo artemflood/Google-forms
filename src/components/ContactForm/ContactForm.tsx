@@ -3,7 +3,7 @@
 import { FC } from "react"
 import { useState, useRef } from "react"
 import { AlertCircle, CheckCircle, FileText, ChevronDown, Check } from 'lucide-react';
-import { ContactFormData, sendEmailAction } from '@/src/app/actions/email'
+import { ContactFormData, sendEmailAction } from '@/app/actions/email'
 import Contact from 'src/components/ContactForm/Contact'
 import {
   buildingTypes,
